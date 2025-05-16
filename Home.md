@@ -32,5 +32,5 @@ pip3 install -r requirements.txt && python3 -m main
 
 ## Manual Navigation
 Choose your language version:  
-- [English User Guide ➜](English-User-Guide)  
+- [English User Guide ➜](https://github.com/jadrian77/SaveRestrictedContentBot/wiki/English%E2%80%90User%E2%80%90Guide)  
 - [中文使用手册 ➜](%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)
