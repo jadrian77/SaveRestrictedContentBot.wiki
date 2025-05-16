@@ -1,6 +1,3 @@
-
-# English User Guide
-
 ## Table of Contents
 1. [Prerequisites](#prerequisites)
 2. [Getting Started](#getting-started)
@@ -10,11 +7,37 @@
 
 ## Prerequisites
 ### Obtaining Required Keys
-- **Step 1**: How to apply for API Keys 
-  - #### API_KEY
-- **Step 2**: Setting Environment Variables
+- **Step 1**: Key Acquisition
+  - #### API_ID & API_HASH
+    1. Log in to [Telegram API Platform](https://my.telegram.org/)
+    2. Navigate to [API Development Tools](https://my.telegram.org/apps) to create a new application
+    3. Submit application details
+
+  - #### Generate BOT_TOKEN
+    - Create a bot via [@BotFather](https://t.me/BotFather) and follow setup instructions
+
+  - #### Generate SESSION String
+    1. Visit [Pyrogram Session Generator](https://telegram.tools/session-string-generator)
+    2. Select Pyrogram framework and fill in API_ID, API_HASH, and BOT_TOKEN
+    > Each session is unique - generating a new session invalidates previous ones
+
+  - #### Configure FORCESUB Channel
+    - Create a Telegram channel, add bot as administrator, users must join to access services
+
+  - #### Set AUTH Admin ID
+    - Retrieve your Telegram ID via [@myidbot](https://t.me/myidbot)
+- **Step 2**: Environment Configuration
   ```bash
-  export API_KEY="your_key_here"
+  export API_ID="your_id" API_HASH="your_hash" SESSION="your_session"  BOT_TOKEN="your_token" FORCESUB="channel_name" AUTH="admin_id"
+  ```
+  Or edit .env file:
+  ```
+  API_ID = 12345678
+  API_HASH = 1a2b3c4d5e6f7g8h9i
+  BOT_TOKEN = 1234567890:ABCdefGhIJKLmnOpQRSTuvw
+  SESSION = pyrogram_session_string
+  FORCESUB = channel_username
+  AUTH = 9876543210
   ```
 
 ## Getting Started
@@ -35,18 +58,22 @@
 ### Method 2: Start from Pre-built Package
 1. Download Latest Release
    ```bash
-   wget -O "forward_bot.tar.gz" $(curl -s https://api.github.com/repos/LiangJiQi/SaveRestrictedContentBot/releases/latest | grep "browser_download_url" | cut -d '"' -f 4)
+   wget -O "forward_bot.tar.gz" $(curl -s https://api.github.com/repos/jadrian77/SaveRestrictedContentBot/releases/latest | grep "browser_download_url" | cut -d '"' -f 4)
    ```
-2. Extract and Run
+2. Extract
    ```bash
    tar -xf forward_bot.tar.gz
+   ```
+3. Run
+   ```bash
    ./manage_forward_bot.sh start
    ```
-
 ---
 
 ## FAQ
-- **Q1**: How to verify if the key is valid?
-- **Q2**: What to do if port conflicts occur?
+- **Q1**: Q1: API_ID/HASH application failed?
+> Verify network connectivity and try different proxy nodes/browsers 
+- **Q2**: Connection timeout?
+> Confirm proxy settings or server's ability to reach Telegram services 
 - **Back to Home**: [Home](../wiki/Home)
 ---
