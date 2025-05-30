@@ -50,7 +50,12 @@
    ```bash
    pip install -r requirements.txt
    ```
-3. Run the Project
+3. Edit the .env file and fill in the obtained key
+   ```bash
+   API_ID = ...
+   ......
+   ```
+4. Run the Project
    ```bash
    python -m main
    ```
@@ -64,11 +69,24 @@
    ```bash
    tar -xf forward_bot.tar.gz
    ```
-3. Run
+3. Edit the .env file and fill in the obtained key
+   ```bash
+   API_ID = ...
+   ......
+   ```
+4. Run
    ```bash
    ./manage_forward_bot.sh start
    ```
 ---
+## Additional configuration
+In the config.ini file：
+````
+# Change the value as needed
+SAVE_FILE
+COPY_TO_CHANNEL
+````
+
 
 ## FAQ
 - **Q1**: Q1: API_ID/HASH application failed?
